@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart India — 10-Minute Grocery Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand & Location -->
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#" class="flex items-center gap-2 shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg">F</span>
+          <span class="font-extrabold text-xl tracking-tight text-slate-900">Fresh<span class="text-emerald-600">Mart</span></span>
+        </a>
+        <div class="hidden md:flex flex-col border-l border-slate-200 pl-4 min-w-0">
+          <span class="text-xs font-bold text-slate-900 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Delivery in 10 mins
+          </span>
+          <select id="locationSelect" class="text-xs text-slate-500 bg-transparent focus:outline-none cursor-pointer truncate">
+            <option value="Airoli, Navi Mumbai">Airoli, Navi Mumbai</option>
+            <option value="Vashi, Navi Mumbai">Vashi, Navi Mumbai</option>
+            <option value="Kharghar, Navi Mumbai">Kharghar, Navi Mumbai</option>
+            <option value="Ghansoli, Navi Mumbai">Ghansoli, Navi Mumbai</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-xl">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search milk, atta, apples, paneer..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-emerald-500 focus:outline-none transition"
+          />
+        </div>
+      </div>
+
+      <!-- Cart Button -->
+      <button
+        id="openCartBtn"
+        class="shrink-0 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-sm"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13M7 13L5.4 5M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
+        </svg>
+        <span class="hidden sm:inline" id="cartCountLabel">0 items</span>
+        <span class="bg-emerald-700/80 px-2 py-0.5 rounded-md text-xs font-bold" id="cartTotalLabel">₹0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 text-white p-6 sm:p-10 shadow-lg">
+      <div class="relative z-10 max-w-xl space-y-4">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
+          ⚡ 10-Minute Express Delivery in Navi Mumbai
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          Farm-fresh groceries at your doorstep in minutes.
+        </h1>
+        <p class="text-emerald-50 text-sm sm:text-base">
+          Daily essentials, organic fruits, dairy, and pantry staples delivered straight from local dark stores at honest prices.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#essentials" class="bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-sm px-5 py-3 rounded-xl shadow transition">
+            Shop Essentials
+          </a>
+          <span class="inline-flex items-center text-xs sm:text-sm font-medium bg-emerald-800/40 px-4 py-3 rounded-xl">
+            Free delivery on orders above ₹199
+          </span>
+        </div>
+      </div>
+      <div class="hidden lg:flex absolute right-10 bottom-0 top-0 items-center text-[120px] select-none opacity-90">
+        🧺
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Shop by Category</h2>
+        <button id="resetCategoryBtn" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+          Show All
+        </button>
+      </div>
+      <div id="categoryStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Promo Offer Banners -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 flex items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wide text-amber-700">Weekend Fresh Deal</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Up to 30% OFF on Fruits &amp; Veggies</h3>
+          <p class="text-xs text-slate-600">Handpicked daily from local farms.</p>
+        </div>
+        <span class="text-5xl select-none">🥭</span>
+      </div>
+      <div class="rounded-2xl bg-sky-50 border border-sky-200 p-5 flex items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wide text-sky-700">Morning Essentials</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Flat ₹50 OFF on Dairy &amp; Breakfast</h3>
+          <p class="text-xs text-slate-600">Use code <span class="font-bold text-sky-800">FRESH50</span> at checkout.</p>
+        </div>
+        <span class="text-5xl select-none">🥛</span>
+      </div>
+    </section>
+
+    <!-- Daily Essentials Product Grid -->
+    <section id="essentials" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900" id="gridHeading">Daily Essentials</h2>
+          <p class="text-xs text-slate-500" id="gridSubheading">Showing all available products</p>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <p class="text-4xl mb-2">🔍</p>
+        <p class="font-semibold text-slate-800">No items found</p>
+        <p class="text-sm text-slate-500">Try searching for milk, apples, atta, or snacks.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2026 FreshMart India. Fast local grocery delivery across Navi Mumbai.</p>
+      <p>Built with HTML, Tailwind CSS &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 bg-slate-900/50 z-50 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-lg text-slate-900">Your Cart</h3>
+        <p class="text-xs text-slate-500" id="drawerLocation">Delivering to Airoli, Navi Mumbai</p>
+      </div>
+      <button id="closeCartBtn" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Close cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Item Total</span>
+          <span id="billSubtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Delivery Fee</span>
+          <span id="billDelivery">₹0</span>
+        </div>
+        <div class="flex justify-between font-bold text-base text-slate-900 pt-2 border-t border-slate-200">
+          <span>Grand Total</span>
+          <span id="billGrandTotal">₹0</span>
+        </div>
+      </div>
+      <button
+        id="checkoutBtn"
+        class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition shadow-sm"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-xl hidden"
+  >
+    Order placed! Arriving in 10 minutes.
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', name: 'All Items', icon: '🛒' },
+      { id: 'Fruits & Veg', name: 'Fruits & Veg', icon: '🥦' },
+      { id: 'Dairy & Bread', name: 'Dairy & Bread', icon: '🥛' },
+      { id: 'Staples', name: 'Atta & Rice', icon: '🌾' },
+      { id: 'Snacks', name: 'Snacks', icon: '🍿' },
+      { id: 'Beverages', name: 'Beverages', icon: '🧃' },
+    ];
+
+    const PRODUCTS = [
+      { id: 1, name: 'Amul Taaza Toned Milk', unit: '1 L Pack', price: 54, mrp: 56, category: 'Dairy & Bread', emoji: '🥛' },
+      { id: 2, name: 'Fresh Shimla Apples', unit: '4 pcs (500 g)', price: 119, mrp: 150, category: 'Fruits & Veg', emoji: '🍎' },
+      { id: 3, name: 'Aashirvaad Shudh Chakki Atta', unit: '5 kg Bag', price: 245, mrp: 280, category: 'Staples', emoji: '🌾' },
+      { id: 4, name: 'Fresh Malai Paneer', unit: '200 g Pack', price: 89, mrp: 98, category: 'Dairy & Bread', emoji: '🧀' },
+      { id: 5, name: 'Robusta Bananas', unit: '6 pcs', price: 39, mrp: 50, category: 'Fruits & Veg', emoji: '🍌' },
+      { id: 6, name: 'Brown Whole Wheat Bread', unit: '400 g Loaf', price: 45, mrp: 50, category: 'Dairy & Bread', emoji: '🍞' },
+      { id: 7, name: 'India Gate Basmati Rice', unit: '1 kg Pack', price: 125, mrp: 160, category: 'Staples', emoji: '🍚' },
+      { id: 8, name: 'Farm Fresh Tomatoes', unit: '500 g', price: 28, mrp: 40, category: 'Fruits & Veg', emoji: '🍅' },
+      { id: 9, name: 'Classic Salted Potato Chips', unit: '90 g Pack', price: 30, mrp: 35, category: 'Snacks', emoji: '🥔' },
+      { id: 10, name: 'Real Mixed Fruit Juice', unit: '1 L Tetra', price: 110, mrp: 130, category: 'Beverages', emoji: '🧃' },
+      { id: 11, name: 'Fresh Palak (Spinach)', unit: '1 Bunch', price: 22, mrp: 30, category: 'Fruits & Veg', emoji: '🥬' },
+      { id: 12, name: 'Roasted Almonds Pack', unit: '200 g', price: 185, mrp: 230, category: 'Snacks', emoji: '🌰' },
+    ];
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+    const cart = {}; // { productId: quantity }
+
+    const categoryStrip = document.getElementById('categoryStrip');
+    const productGrid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const gridHeading = document.getElementById('gridHeading');
+    const gridSubheading = document.getElementById('gridSubheading');
+
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartCountLabel = document.getElementById('cartCountLabel');
+    const cartTotalLabel = document.getElementById('cartTotalLabel');
+    const billSubtotal = document.getElementById('billSubtotal');
+    const billDelivery = document.getElementById('billDelivery');
+    const billGrandTotal = document.getElementById('billGrandTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const locationSelect = document.getElementById('locationSelect');
+    const drawerLocation = document.getElementById('drawerLocation');
+    const toast = document.getElementById('toast');
+
+    function renderCategories() {
+      categoryStrip.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            onclick="setCategory('${cat.id}')"
+            class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-sm font-semibold transition ${
+              isActive
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400'
+            }"
+          >
+            <span class="text-lg">${cat.icon}</span>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function updateQty(productId, delta) {
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function renderProducts() {
+      const items = getFilteredProducts();
+      gridHeading.textContent = activeCategory === 'all' ? 'Daily Essentials' : activeCategory;
+      gridSubheading.textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
+      if (items.length === 0) {
+        productGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      productGrid.innerHTML = items.map(p => {
+        const qty = cart[p.id] || 0;
+        const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative bg-slate-50 rounded-xl h-32 flex items-center justify-center text-6xl mb-3 select-none">
+                ${discount > 0 ? `<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${discount}% OFF</span>` : ''}
+                ${p.emoji}
+              </div>
+              <p class="text-[11px] font-medium text-emerald-700 mb-0.5">${p.category}</p>
+              <h3 class="font-semibold text-sm text-slate-900 leading-snug line-clamp-2">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${p.unit}</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">₹${p.price}</p>
+                ${p.mrp > p.price ? `<p class="text-[11px] text-slate-400 line-through">₹${p.mrp}</p>` : ''}
+              </div>
+              ${
+                qty === 0
+                  ? `<button onclick="updateQty(${p.id}, 1)" class="border border-emerald-600 text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold text-xs px-4 py-1.5 rounded-lg transition">ADD</button>`
+                  : `<div class="flex items-center bg-emerald-600 text-white rounded-lg overflow-hidden text-xs font-bold">
+                      <button onclick="updateQty(${p.id}, -1)" class="px-2.5 py-1.5 hover:bg-emerald-700">−</button>
+                      <span class="px-2">${qty}</span>
+                      <button onclick="updateQty(${p.id}, 1)" class="px-2.5 py-1.5 hover:bg-emerald-700">+</button>
+                    </div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).map(([id, qty]) => {
+        const product = PRODUCTS.find(p => p.id === Number(id));
+        return { product, qty };
+      });
+
+      const totalItems = entries.reduce((sum, e) => sum + e.qty, 0);
+      const subtotal = entries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= 199 ? 0 : 25;
+      const grandTotal = subtotal + delivery;
+
+      cartCountLabel.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+      cartTotalLabel.textContent = `₹${subtotal}`;
+      billSubtotal.textContent = `₹${subtotal}`;
+      billDelivery.textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+      billGrandTotal.textContent = `₹${grandTotal}`;
+      checkoutBtn.disabled = totalItems === 0;
+
+      if (entries.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center text-slate-500 py-12">
+            <span class="text-5xl mb-3">🛍️</span>
+            <p class="font-semibold text-slate-800">Your cart is empty</p>
+            <p class="text-xs mt-1">Add fresh essentials to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = entries.map(({ product, qty }) => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-3xl select-none">${product.emoji}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-900 truncate">${product.name}</p>
+              <p class="text-xs text-slate-500">${product.unit} · ₹${product.price}</p>
+            </div>
+          </div>
+          <div class="flex items-center bg-emerald-600 text-white rounded-lg overflow-hidden text-xs font-bold shrink-0">
+            <button onclick="updateQty(${product.id}, -1)" class="px-2.5 py-1.5 hover:bg-emerald-700">−</button>
+            <span class="px-2">${qty}</span>
+            <button onclick="updateQty(${product.id}, 1)" class="px-2.5 py-1.5 hover:bg-emerald-700">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartOverlay.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => cartOverlay.classList.add('hidden'), 250);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    locationSelect.addEventListener('change', e => {
+      drawerLocation.textContent = `Delivering to ${e.target.value}`;
+    });
+
+    document.getElementById('resetCategoryBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      setCategory('all');
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    checkoutBtn.addEventListener('click', () => {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderProducts();
+      renderCart();
+      closeCart();
+      showToast(`Order placed! Delivering to ${locationSelect.value} in 10 mins.`);
+    });
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
